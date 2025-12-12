@@ -4,332 +4,331 @@ Here are most of the functions descriptions (and the const as well):
 Multi-criteria optimisation project
 Fougeroux Alex & Robert Paul-Aimé
 
-##################################################
 ======================
-# main.py
+## main.py
 
 
 --------------------
-## use_gen_alg
+### use_gen_alg
 
   using the genetic algo for the app
 
-  input:
+  #### input:
     (Bool): trace
 
-  output:
+  #### output:
     (list[dict{
                 "status": (Bool): success state
                 "weights": (dict{name : weight}): wallet
                 "metrics": (dict{})
               }]): result: result list top of the solution (ruled by the inputs in the alg function)
 
-  used in:
+  #### used in:
 
 --------------------
-use_alg_ngsa2
+### use_alg_ngsa2
 
   using the ngsa2 algo for the app
 
-  input:
+  #### input:
     (Bool): trace
 
-  output:
+  #### output:
     (list[dict{
                 "status": (Bool): success state
                 "weights": (dict{name : weight}): wallet
                 "metrics": (dict{})
               }]): result: result list top of the solution (ruled by the inputs in the alg function)
 
-  used in:
+  #### used in:
 
 
 ##################################################
-utils
+# utils
 
   tools mainly to manipulate data
 
   
 ======================
-utils.load_data.py
+## utils.load_data.py
 
 --------------------
-get_raw_csv
+### get_raw_csv
 
   Fonction interne : Scanne le dossier et charge les fichers bruts
 
-  output:
+  #### output:
     (liste[pandas: data frame]: all_series
     (dict): sector_map: mapping secteur
 
-  used in:
+  #### used in:
     get_data
 
 --------------------
-clean_and_merge
+### clean_and_merge
 
   Fonction interne : Fusionne, nettoie les trous et retire les aberrations
 
-  input:
+  #### input:
     (pandas: data frame): all_series
 
-  output:
+  #### output:
     (pandas: data frame): cleaned_data_frame
 
-  used in:
+  #### used in:
     get_data
 
 --------------------
-get_data
+### get_data
 
   Récupère, nettoie et retourne les données prêtes à l'emploi.
 
-  output:
+  #### output:
     prices_df (pd.DataFrame): Matrice des prix ajustés nettoyés
     sector_map (dict): Dictionnaire {Ticker -> Secteur}
 
-  used in:
+  #### used in:
 
 
 ======================
-utils.const.py
+## utils.const.py
 
 
 --------------------
-DEFAULT_PATH:
+### DEFAULT_PATH:
 
   (String)
   path to the data direcotry (do not include the file name itself)
 
-  used in:
+  #### used in:
     utils.get_data.get_df
 
 --------------------
-DEFAULT_FILE:
+### DEFAULT_FILE:
 
   (String)
   file name of one of the csvs
 
-  used in:
+  #### used in:
     utils.get_data.get_df
 
 --------------------
-DEFAULT_FILE_LIST:
+### DEFAULT_FILE_LIST:
 
   (list[String])
   list of file csvs names
 
-  used in:
+  #### used in:
     utils.get_data.get_all_df
     utils.load_data.get_data
 
 --------------------
-DEFAULT_PROP_COST:
+### DEFAULT_PROP_COST:
 
   (float)
   proportionnal cost (arbitrary value)
 
-  used in:
+  #### used in:
     algo.func_obj_3_trans_cost.get_trans_cost
 
 --------------------
-JOURS_TRADING:
+### JOURS_TRADING:
 
   (int)
   number of days in a trading year
 
-  used in:
+  #### used in:
     algo.process_param.process_param
 
 --------------------
-DEFAULT_POP_SIZE:
+### DEFAULT_POP_SIZE:
 
   (int)
   
-  used in:
+  #### used in:
     algo.genetic.initiate.initiate
     algo.genetic.reproduce.reproduce
     algo.ngsa2.alg_ngsa2
 
 --------------------
-DEFAULT_MAX_ITER:
+### DEFAULT_MAX_ITER:
 
   (int)
   maximum number of iteration of the algorithm
 
-  used in:
+  #### used in:
     algo.genetic.gen_alg.gen_alg_2dim
     algo.ngsa2.alg_ngsa2
 
 
 ======================
-utils.get_data.py
+## utils.get_data.py
 
-  UNUSED
+  #### UNUSED
 
 --------------------
-get_df:
+### get_df:
 
   extract the data from the csv files in the data dir
 
-  input:
+  #### input:
     (String): file_name
     (Bool): trace : feedback of failure or success
 
-  output:
+  #### output:
     (pandas: data frame): file_df
 
-  used in:
+  #### used in:
     get_data.get_all_df
 
 
 --------------------
-get_all_df:
+### get_all_df:
 
   extract all the data from csv files in the data dir
         
-  input:
+  #### input:
     (list[String]): file_names
     (Bool): trace : feedback of failure or success
 
-  output:
+  #### output:
     (list[pandas: data frame]): file_df_list
 
-  used in:
+  #### used in:
 
 
 ##################################################
-algo
+# algo
 
   math stuff
 
 
 ======================
-algo.func_obj_1_yield
+## algo.func_obj_1_yield
 
 --------------------
-get_yield
+### get_yield
 
   process the yield
   fuction 1 minimize de negative yield (f1(w) = -w^T * mu)
 
-  input:
+  #### input:
     (list[float]): weights: WE MIGHT NEED TO CAST IT TO (numpy: array[float])
     (numpy: array[float]): mu
 
-  output:
+  #### output:
     (list[float]): f1(w)
 
-  used in:
+  #### used in:
 
 
 ======================
-algo.func_obj_2_risk
+## algo.func_obj_2_risk
 
 --------------------
-get_risk
+### get_risk
 
   process risk
   function 2 minimize the risk (f2(w) = w^T * sigma * w) 
 
-  input:
+  #### input:
     (list[float]): weights: WE MIGHT NEED TO CAST IT TO (numpy: array[float])
     (numpy: array[array[float]]): sigma
 
-  output:
+  #### output:
     (list[float]): f2(w)
 
-  used in:
+  #### used in:
 
 
 ======================
-algo.func_obj_3_trans_cost
+## algo.func_obj_3_trans_cost
 
 --------------------
-trans_cost:
+### trans_cost:
 
   process the transaction cost
         
-  input:
+  #### input:
     (list[float]): weights_t: previous weights repartion: WE MIGHT NEED TO CAST IT TO (numpy: array[float])
     (list[float]): weights_t_p_1: next increment weights repartion
     (float): prop_cost
 
-  output:
+  #### output:
     (float): cost
     
-  used in:
+  #### used in:
 
 
 ======================
-algo.process_param
+## algo.process_param
 
 --------------------
-process_param:
+### process_param:
   
   process mu & sigma from a given data frame    
 
-  input: 
+  #### input: 
     (pandas: data frame): df
     (int): day_trading
 
-  output:
+  #### output:
     (numpy: array[float]): mu: rendement
     (numpy: array[array[float]]): sigma: matrice de covariance
     (int): N: number of values
 
-  used in:
+  #### used in:
   
 
 ======================
-ngsa2
+## ngsa2
 
 --------------------
-ngsa2.WalletProblem:
+### ngsa2.WalletProblem:
 
   class problem mandatory to use de pymoo library
 
-  input:
+  #### input:
 
-  output:
+  #### output:
 
-  used in:
+  #### used in:
     algo.ngsa2.alg_ngsa2
 
 --------------------
-ngsa2.alg_ngsa2:
+### ngsa2.alg_ngsa2:
 
   ngsa2 algo to generate some weights
 
-  input:
+  #### input:
     (pandas: data frame): df
     (numpy: array[float]): mu
     (numpy: array[array[float]]): sigma
     (int): N
     (Bool): trace
 
-  output:
+  #### output:
     (list[list[float]]): selection: the last selection (sorted best -> worst)
 
-  used in:
+  #### used in:
     main.use_alg_ngsa2
 
 
 ##################################################
-algo.genetic
+# algo.genetic
 
   genetic algo component function and run file
 
 
 ======================
-algo.genetic.gen_alg
+## algo.genetic.gen_alg
 
 --------------------
-gen_alg_2dim:
+### gen_alg_2dim:
   
   genetic algo to generate some weights
 
-  input:
+  #### input:
     (numpy: array[float]): mu
     (numpy: array[array[float]]): sigma
     (int): N
@@ -339,87 +338,87 @@ gen_alg_2dim:
     (String): selection: norm: nominal selection
     (Bool): trace
 
-  output:
+  #### output:
     (list[list[float]]): selection: the last selection (sorted best -> worst)
 
-  used in:
+  #### used in:
     main.use_gen_alg
 
 
 ======================
-algo.genetic.initiate
+## algo.genetic.initiate
 
 --------------------
-initiate:
+### initiate:
 
   initiate a population of solution 
 
-  input:
+  #### input:
     (int): N: Size of the weights list
     (int): pool_size: size of the batch of solution
     
-  output:
+  #### output:
     (list[list[float]]): population: list of weight list
 
-  used in:
+  #### used in:
     algo.genetic.gen_alg.gen_alg_2dim
 
 --------------------
-gen_individual:
+### gen_individual:
 
   generate a random individual
 
-  input:
+  #### input:
     (int): N: Size of the weights list
         
-  output:
+  #### output:
     (list[float]): individual: weights list
 
-  used in:
+  #### used in:
     algo.genetic.initiate.initiate
 
 
 ======================
-algo.genetic.reproduce
+## algo.genetic.reproduce
 
 --------------------
-reproduce:
+### reproduce:
 
   generate an all new population out of the selected sample
   we conservate both parents and children in the new population of size N
   we integrate a mutation factor in the reproduction
   we do a partial replacement (parent are kept in the n+1 population)
         
-  input:
+  #### input:
     (list[list[float]]): selection
     (int): N
         
-  output:
+  #### output:
     (list[list[float]]): population
 
-  used in:
+  #### used in:
     algo.genetic.gen_alg.gen_alg_2dim
 
 
 ======================
-algo.genetic.select
+## algo.genetic.select
 
 
 --------------------
-select_2dim_nom:
+### select_2dim_nom:
 
   nominal selection
   select the best individual among the population
 
-  input:
+  #### input:
     (list[list[float]]): population
     (func_obj -> float): func_obj_1, func_obj_2: function to MINIMIZE (input weights list)
     (numpy: array[float]): mu: rendement
     (numpy: array[array[float]]): sigma: matrice de covariance
     (int): pool_size: number of individual we want to select
             
-    output:
+    #### output:
       (list[list[float]]): selection
 
-    used in:
+    #### used in:
       algo.genetic.gen_alg.gen_alg_2dim
