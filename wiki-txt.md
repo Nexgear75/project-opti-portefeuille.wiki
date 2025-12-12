@@ -6,11 +6,11 @@ Fougeroux Alex & Robert Paul-Aimé
 
 ##################################################
 ======================
-#main.py
+# main.py
 
 
 --------------------
-##use_gen_alg
+## use_gen_alg
 
   using the genetic algo for the app
 
