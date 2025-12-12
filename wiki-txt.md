@@ -4,13 +4,13 @@ Here are most of the functions descriptions (and the const as well):
 Multi-criteria optimisation project
 Fougeroux Alex & Robert Paul-Aimé
 
-'##################################################
+##################################################
 ======================
-main.py
+#main.py
 
 
 --------------------
-use_gen_alg
+##use_gen_alg
 
   using the genetic algo for the app
 
