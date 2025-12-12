@@ -7,6 +7,7 @@
   using the genetic algo for the app
 
   #### input:
+    (int): dim: number of goal function 2 / 3
     (Bool): trace
 
   #### output:
@@ -24,6 +25,7 @@
   using the ngsa2 algo for the app
 
   #### input:
+    (int): dim: number of goal function 2 / 3
     (Bool): trace
 
   #### output:
@@ -125,7 +127,7 @@
     algo.func_obj_3_trans_cost.get_trans_cost
 
 --------------------
-### JOURS_TRADING:
+### DAY_TRADING:
 
   (int)
   number of days in a trading year
@@ -282,6 +284,9 @@
   class problem mandatory to use de pymoo library
 
   #### input:
+    (numpy: array[float]): mu
+    (numpy: array[array[float]]): sigma
+    (int): dim: number of goal func 2 / 3
 
   #### output:
 
@@ -297,7 +302,7 @@
     (pandas: data frame): df
     (numpy: array[float]): mu
     (numpy: array[array[float]]): sigma
-    (int): N
+    (int): dim: number of goal func 2 / 3
     (Bool): trace
 
   #### output:
@@ -337,6 +342,26 @@
   #### used in:
     main.use_gen_alg
 
+--------------------
+### gen_alg_3dim:
+  
+  genetic algo to generate some weights
+
+  #### input:
+    (numpy: array[float]): mu
+    (numpy: array[array[float]]): sigma
+    (int): N
+    (int): population_size: for population generation and reproduction
+    (int): selection_size: for selection
+    (int): max_iteration: in case de selection does not reach a stabilization
+    (String): selection: norm: nominal selection
+    (Bool): trace
+
+  #### output:
+    (list[list[float]]): selection: the last selection (sorted best -> worst)
+
+  #### used in:
+    main.use_gen_alg
 
 
 ## algo.genetic.initiate
@@ -415,3 +440,23 @@
 
     #### used in:
       algo.genetic.gen_alg.gen_alg_2dim
+
+--------------------
+### select_3dim_nom:
+
+  nominal selection
+  select the best individual among the population
+
+  #### input:
+    (list[list[float]]): population
+    (func_obj -> float): func_obj_1, func_obj_2, func_obj_3: function to MINIMIZE (input weights list)
+    (numpy: array[float]): mu: rendement
+    (numpy: array[array[float]]): sigma: matrice de covariance
+    (list[float]): base_w: weight repartion at t-1
+    (int): pool_size: number of individual we want to select
+            
+  #### output:
+   (list[list[float]]): selection
+
+  #### used in:
+   algo.genetic.gen_alg.gen_alg_3dim
