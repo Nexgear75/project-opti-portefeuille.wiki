@@ -454,9 +454,9 @@
     (numpy: array[array[float]]): sigma: matrice de covariance
     (list[float]): base_w: weight repartion at t-1
     (int): pool_size: number of individual we want to select
-            
+
   #### output:
-   (list[list[float]]): selection
+    (list[list[float]]): selection
 
   #### used in:
-   algo.genetic.gen_alg.gen_alg_3dim
+    algo.genetic.gen_alg.gen_alg_3dim
