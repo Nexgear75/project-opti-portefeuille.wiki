@@ -1,4 +1,3 @@
-======================
 ## main.py
 
 
@@ -37,13 +36,13 @@
   #### used in:
 
 
-##################################################
+
 # utils
 
   tools mainly to manipulate data
 
   
-======================
+
 ## utils.load_data.py
 
 --------------------
@@ -84,7 +83,7 @@
   #### used in:
 
 
-======================
+
 ## utils.const.py
 
 
@@ -155,7 +154,7 @@
     algo.ngsa2.alg_ngsa2
 
 
-======================
+
 ## utils.get_data.py
 
   #### UNUSED
@@ -191,13 +190,13 @@
   #### used in:
 
 
-##################################################
+
 # algo
 
   math stuff
 
 
-======================
+
 ## algo.func_obj_1_yield
 
 --------------------
@@ -216,7 +215,7 @@
   #### used in:
 
 
-======================
+
 ## algo.func_obj_2_risk
 
 --------------------
@@ -235,7 +234,7 @@
   #### used in:
 
 
-======================
+
 ## algo.func_obj_3_trans_cost
 
 --------------------
@@ -254,7 +253,7 @@
   #### used in:
 
 
-======================
+
 ## algo.process_param
 
 --------------------
@@ -274,7 +273,7 @@
   #### used in:
   
 
-======================
+
 ## ngsa2
 
 --------------------
@@ -308,13 +307,13 @@
     main.use_alg_ngsa2
 
 
-##################################################
+
 # algo.genetic
 
   genetic algo component function and run file
 
 
-======================
+
 ## algo.genetic.gen_alg
 
 --------------------
@@ -339,7 +338,7 @@
     main.use_gen_alg
 
 
-======================
+
 ## algo.genetic.initiate
 
 --------------------
@@ -372,7 +371,7 @@
     algo.genetic.initiate.initiate
 
 
-======================
+
 ## algo.genetic.reproduce
 
 --------------------
@@ -394,7 +393,7 @@
     algo.genetic.gen_alg.gen_alg_2dim
 
 
-======================
+
 ## algo.genetic.select
 
 
