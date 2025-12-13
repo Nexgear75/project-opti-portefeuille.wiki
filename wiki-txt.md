@@ -2,11 +2,12 @@
 
 
 --------------------
-### use_gen_alg
+### use_alg
 
-  using the genetic algo for the app
+  using the alg for the app
 
   #### input:
+    (String): algo "gen" / "ngsa2"
     (int): dim: number of goal function 2 / 3
     (Bool): trace
 
@@ -18,25 +19,6 @@
               }]): result: result list top of the solution (ruled by the inputs in the alg function)
 
   #### used in:
-
---------------------
-### use_alg_ngsa2
-
-  using the ngsa2 algo for the app
-
-  #### input:
-    (int): dim: number of goal function 2 / 3
-    (Bool): trace
-
-  #### output:
-    (list[dict{
-                "status": (Bool): success state
-                "weights": (dict{name : weight}): wallet
-                "metrics": (dict{})
-              }]): result: result list top of the solution (ruled by the inputs in the alg function)
-
-  #### used in:
-
 
 
 # utils
@@ -255,6 +237,25 @@
   #### used in:
 
 
+## algo.get_pareto
+
+-------------------
+### get_pareto:
+  
+  process the pareto selection
+
+  #### input:
+    (list[list[float]]): selection: list of weights
+    (numpy: array[float]): mu
+    (numpy: array[array[float]]): sigma
+    (int): dim: number of goal function 2 / 3
+
+  #### output:
+    (list[list[float]]): pareto_selection
+
+  #### used in:
+    main.use_alg
+
 
 ## algo.process_param
 
@@ -273,7 +274,7 @@
     (int): N: number of values
 
   #### used in:
-  
+    main.use_alg
 
 
 ## ngsa2
@@ -309,7 +310,7 @@
     (list[list[float]]): selection: the last selection (sorted best -> worst)
 
   #### used in:
-    main.use_alg_ngsa2
+    main.use_alg
 
 
 
@@ -340,7 +341,7 @@
     (list[list[float]]): selection: the last selection (sorted best -> worst)
 
   #### used in:
-    main.use_gen_alg
+    main.use_alg
 
 --------------------
 ### gen_alg_3dim:
@@ -361,7 +362,7 @@
     (list[list[float]]): selection: the last selection (sorted best -> worst)
 
   #### used in:
-    main.use_gen_alg
+    main.use_alg
 
 
 ## algo.genetic.initiate
